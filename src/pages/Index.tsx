@@ -3,6 +3,7 @@ import HospitalHeader from '@/components/HospitalHeader';
 import RoleSelector from '@/components/RoleSelector';
 import PatientDashboard from '@/components/PatientDashboard';
 import DoctorDashboard from '@/components/DoctorDashboard';
+import AdminDashboard from '@/components/AdminDashboard';
 import heroImage from '@/assets/hospital-hero.jpg';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,7 +16,9 @@ const Index = () => {
   const handleRoleSelect = (role: string) => {
     // Simulate user login with selected role
     setCurrentUser({
-      name: role === 'doctor' ? 'Dr. Sarah Johnson' : role === 'patient' ? 'John Doe' : 'User Name',
+      name: role === 'doctor' ? 'Dr. Sarah Johnson' : 
+            role === 'patient' ? 'John Doe' : 
+            role === 'admin' ? 'Admin User' : 'User Name',
       role: role,
       avatar: null
     });
@@ -34,6 +37,8 @@ const Index = () => {
         return <PatientDashboard />;
       case 'doctor':
         return <DoctorDashboard />;
+      case 'admin':
+        return <AdminDashboard />;
       default:
         return <PatientDashboard />;
     }
