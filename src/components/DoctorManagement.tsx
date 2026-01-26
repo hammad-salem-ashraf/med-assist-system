@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, UserPlus, Search, Edit, Eye, Phone, Mail, MapPin, Calendar, Stethoscope, Clock, Award } from 'lucide-react';
+import { User, UserPlus, Search, Edit, Eye, Phone, Mail, MapPin, Calendar, Stethoscope, Clock, Award, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Switch } from '@/components/ui/switch';
+import { useToast } from '@/hooks/use-toast';
 
 interface Doctor {
   id: string;
@@ -42,6 +43,7 @@ interface Doctor {
 }
 
 const DoctorManagement = () => {
+  const { toast } = useToast();
   const [doctors, setDoctors] = useState<Doctor[]>([
     {
       id: 'DOC-001',
@@ -147,6 +149,17 @@ const DoctorManagement = () => {
   });
 
   const handleAddDoctor = () => {
+    // Validate required fields
+    if (!newDoctor.name || !newDoctor.email || !newDoctor.phone || !newDoctor.specialization || 
+        !newDoctor.department || !newDoctor.qualification || !newDoctor.experience || !newDoctor.licenseNumber) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
+
     // Initialize default availability
     const defaultAvailability = {
       monday: { available: true, startTime: '09:00', endTime: '17:00' },
@@ -166,12 +179,18 @@ const DoctorManagement = () => {
       rating: 0,
       totalPatients: 0,
       todayAppointments: 0,
-      availability: defaultAvailability
+      availability: defaultAvailability,
+      consultationFee: newDoctor.consultationFee || 100
     } as Doctor;
     
     setDoctors([...doctors, doctor]);
     setNewDoctor({});
     setShowAddDoctor(false);
+    
+    toast({
+      title: "Doctor Added",
+      description: `${doctor.name} has been successfully registered with ID ${doctor.id}`,
+    });
   };
 
   const getStatusColor = (status: string) => {
@@ -187,6 +206,19 @@ const DoctorManagement = () => {
     setDoctors(doctors.map(doc => 
       doc.id === doctorId ? { ...doc, status: newStatus } : doc
     ));
+    
+    toast({
+      title: "Status Updated",
+      description: `Doctor status changed to ${newStatus}`,
+    });
+  };
+
+  const handleDeleteDoctor = (doctorId: string) => {
+    setDoctors(doctors.filter(d => d.id !== doctorId));
+    toast({
+      title: "Doctor Removed",
+      description: `Doctor ${doctorId} has been removed from the system`,
+    });
   };
 
   return (

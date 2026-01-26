@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { User, Plus, Search, Edit, Eye, Phone, Mail, MapPin, Calendar, FileText, AlertTriangle } from 'lucide-react';
+import { User, Plus, Search, Edit, Eye, Phone, Mail, MapPin, Calendar, FileText, AlertTriangle, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useToast } from '@/hooks/use-toast';
 
 interface Patient {
   id: string;
@@ -29,6 +30,7 @@ interface Patient {
 }
 
 const PatientManagement = () => {
+  const { toast } = useToast();
   const [patients, setPatients] = useState<Patient[]>([
     {
       id: 'PAT-001',
@@ -76,16 +78,51 @@ const PatientManagement = () => {
   );
 
   const handleAddPatient = () => {
+    // Validate required fields
+    if (!newPatient.name || !newPatient.age || !newPatient.gender || !newPatient.phone) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill in all required fields (Name, Age, Gender, Phone)",
+        variant: "destructive"
+      });
+      return;
+    }
+
     const patient: Patient = {
       ...newPatient,
       id: `PAT-${String(patients.length + 1).padStart(3, '0')}`,
       registrationDate: new Date().toISOString().split('T')[0],
-      status: 'active'
+      status: 'active',
+      allergies: newPatient.allergies || [],
+      patientType: newPatient.patientType || 'outpatient'
     } as Patient;
     
     setPatients([...patients, patient]);
     setNewPatient({});
     setShowAddPatient(false);
+    
+    toast({
+      title: "Patient Registered",
+      description: `${patient.name} has been successfully registered with ID ${patient.id}`,
+    });
+  };
+
+  const handleDeletePatient = (patientId: string) => {
+    setPatients(patients.filter(p => p.id !== patientId));
+    toast({
+      title: "Patient Removed",
+      description: `Patient ${patientId} has been removed from the system`,
+    });
+  };
+
+  const handleUpdateStatus = (patientId: string, status: Patient['status']) => {
+    setPatients(patients.map(p => 
+      p.id === patientId ? { ...p, status } : p
+    ));
+    toast({
+      title: "Status Updated",
+      description: `Patient status updated to ${status}`,
+    });
   };
 
   const getStatusColor = (status: string) => {

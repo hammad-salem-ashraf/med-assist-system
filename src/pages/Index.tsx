@@ -4,6 +4,7 @@ import RoleSelector from '@/components/RoleSelector';
 import PatientDashboard from '@/components/PatientDashboard';
 import DoctorDashboard from '@/components/DoctorDashboard';
 import AdminDashboard from '@/components/AdminDashboard';
+import GenericDashboard from '@/components/GenericDashboard';
 import heroImage from '@/assets/hospital-hero.jpg';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,12 +14,23 @@ const Index = () => {
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [showRoleSelector, setShowRoleSelector] = useState(false);
 
+  const getRoleName = (role: string) => {
+    const roleNames: Record<string, string> = {
+      patient: 'John Doe',
+      doctor: 'Dr. Sarah Johnson',
+      admin: 'Admin User',
+      nurse: 'Nurse Williams',
+      pharmacist: 'James Pharmacist',
+      'lab-tech': 'Lab Tech Smith',
+      receptionist: 'Reception Staff'
+    };
+    return roleNames[role] || 'User Name';
+  };
+
   const handleRoleSelect = (role: string) => {
     // Simulate user login with selected role
     setCurrentUser({
-      name: role === 'doctor' ? 'Dr. Sarah Johnson' : 
-            role === 'patient' ? 'John Doe' : 
-            role === 'admin' ? 'Admin User' : 'User Name',
+      name: getRoleName(role),
       role: role,
       avatar: null
     });
@@ -39,9 +51,19 @@ const Index = () => {
         return <DoctorDashboard />;
       case 'admin':
         return <AdminDashboard />;
+      case 'nurse':
+      case 'pharmacist':
+      case 'lab-tech':
+      case 'receptionist':
+        return <GenericDashboard role={currentUser.role} userName={currentUser.name} />;
       default:
         return <PatientDashboard />;
     }
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    setShowRoleSelector(false);
   };
 
   // Show role selector if user clicked get started
@@ -53,7 +75,7 @@ const Index = () => {
   if (currentUser) {
     return (
       <div>
-        <HospitalHeader currentUser={currentUser} onRoleChange={handleRoleSelect} />
+        <HospitalHeader currentUser={currentUser} onRoleChange={handleRoleSelect} onLogout={handleLogout} />
         {renderDashboard()}
       </div>
     );
