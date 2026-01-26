@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, Clock, User, Phone, MapPin, Filter, Plus, Search, Eye, Edit, X } from 'lucide-react';
+import { Calendar, Clock, User, Phone, MapPin, Filter, Plus, Search, Eye, Edit, X, Check } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useToast } from '@/hooks/use-toast';
 
 interface Appointment {
   id: string;
@@ -38,6 +39,7 @@ interface Doctor {
 }
 
 const AppointmentSystem = () => {
+  const { toast } = useToast();
   const [appointments, setAppointments] = useState<Appointment[]>([
     {
       id: 'APT-001',
@@ -134,21 +136,51 @@ const AppointmentSystem = () => {
   };
 
   const handleNewAppointment = () => {
+    // Validate required fields
+    if (!newAppointment.patientName || !newAppointment.phone || !newAppointment.doctorId || 
+        !newAppointment.type || !newAppointment.date || !newAppointment.time || !newAppointment.reason) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
+
     const appointment: Appointment = {
       ...newAppointment,
       id: `APT-${String(appointments.length + 1).padStart(3, '0')}`,
-      status: 'scheduled'
+      status: 'scheduled',
+      duration: newAppointment.duration || 30
     } as Appointment;
     
     setAppointments([...appointments, appointment]);
     setNewAppointment({});
     setShowNewAppointment(false);
+    
+    toast({
+      title: "Appointment Scheduled",
+      description: `Appointment ${appointment.id} scheduled for ${appointment.date} at ${appointment.time}`,
+    });
   };
 
   const updateAppointmentStatus = (appointmentId: string, newStatus: Appointment['status']) => {
     setAppointments(appointments.map(apt => 
       apt.id === appointmentId ? { ...apt, status: newStatus } : apt
     ));
+    
+    toast({
+      title: "Status Updated",
+      description: `Appointment ${appointmentId} status changed to ${newStatus}`,
+    });
+  };
+
+  const cancelAppointment = (appointmentId: string) => {
+    updateAppointmentStatus(appointmentId, 'cancelled');
+  };
+
+  const confirmAppointment = (appointmentId: string) => {
+    updateAppointmentStatus(appointmentId, 'confirmed');
   };
 
   const timeSlots = [

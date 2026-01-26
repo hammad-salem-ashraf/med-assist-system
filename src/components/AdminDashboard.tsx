@@ -6,9 +6,16 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import PatientManagement from './PatientManagement';
+import DoctorManagement from './DoctorManagement';
+import AppointmentSystem from './AppointmentSystem';
+import { useToast } from '@/hooks/use-toast';
 
 const AdminDashboard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('today');
+  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments'>('dashboard');
+  const { toast } = useToast();
 
   // Mock data for dashboard
   const stats = {
@@ -122,6 +129,31 @@ const AdminDashboard = () => {
       default: return 'text-muted-foreground';
     }
   };
+
+  const generateReport = () => {
+    toast({
+      title: "Report Generated",
+      description: "Hospital performance report has been generated and downloaded.",
+    });
+  };
+
+  // If a module is active, render that module
+  if (activeModule !== 'dashboard') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-medical-blue-light to-white">
+        <div className="container mx-auto p-6">
+          <div className="mb-6">
+            <Button variant="outline" onClick={() => setActiveModule('dashboard')}>
+              ← Back to Dashboard
+            </Button>
+          </div>
+          {activeModule === 'patients' && <PatientManagement />}
+          {activeModule === 'doctors' && <DoctorManagement />}
+          {activeModule === 'appointments' && <AppointmentSystem />}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-medical-blue-light to-white">
@@ -386,19 +418,19 @@ const AdminDashboard = () => {
                 <CardTitle>Quick Actions</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button className="w-full justify-start">
+                <Button className="w-full justify-start" onClick={() => setActiveModule('patients')}>
                   <Users className="h-4 w-4 mr-2" />
-                  Add New Patient
+                  Patient Management
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('doctors')}>
                   <UserCheck className="h-4 w-4 mr-2" />
-                  Register Doctor
+                  Doctor Management
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('appointments')}>
                   <Calendar className="h-4 w-4 mr-2" />
-                  Schedule Appointment
+                  Appointment System
                 </Button>
-                <Button variant="outline" className="w-full justify-start">
+                <Button variant="outline" className="w-full justify-start" onClick={generateReport}>
                   <BarChart className="h-4 w-4 mr-2" />
                   Generate Report
                 </Button>
