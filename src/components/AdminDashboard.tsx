@@ -10,11 +10,17 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import PatientManagement from './PatientManagement';
 import DoctorManagement from './DoctorManagement';
 import AppointmentSystem from './AppointmentSystem';
+import PharmacyModule from './PharmacyModule';
+import LabModule from './LabModule';
+import BillingModule from './BillingModule';
+import BedManagement from './BedManagement';
+import MultiHospital from './MultiHospital';
+import { Building2, TestTube, FileText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const AdminDashboard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('today');
-  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments'>('dashboard');
+  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments' | 'pharmacy' | 'lab' | 'billing' | 'beds' | 'network'>('dashboard');
   const { toast } = useToast();
 
   // Mock data for dashboard
@@ -150,6 +156,11 @@ const AdminDashboard = () => {
           {activeModule === 'patients' && <PatientManagement />}
           {activeModule === 'doctors' && <DoctorManagement />}
           {activeModule === 'appointments' && <AppointmentSystem />}
+          {activeModule === 'pharmacy' && <PharmacyModule />}
+          {activeModule === 'lab' && <LabModule />}
+          {activeModule === 'billing' && <BillingModule />}
+          {activeModule === 'beds' && <BedManagement />}
+          {activeModule === 'network' && <MultiHospital />}
         </div>
       </div>
     );
@@ -429,6 +440,26 @@ const AdminDashboard = () => {
                 <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('appointments')}>
                   <Calendar className="h-4 w-4 mr-2" />
                   Appointment System
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('pharmacy')}>
+                  <Pill className="h-4 w-4 mr-2" />
+                  Pharmacy
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('lab')}>
+                  <TestTube className="h-4 w-4 mr-2" />
+                  Laboratory
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('billing')}>
+                  <DollarSign className="h-4 w-4 mr-2" />
+                  Billing & Finance
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('beds')}>
+                  <Bed className="h-4 w-4 mr-2" />
+                  Bed Management
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('network')}>
+                  <Building2 className="h-4 w-4 mr-2" />
+                  Multi-Hospital Network
                 </Button>
                 <Button variant="outline" className="w-full justify-start" onClick={generateReport}>
                   <BarChart className="h-4 w-4 mr-2" />
