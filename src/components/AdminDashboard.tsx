@@ -441,6 +441,26 @@ const AdminDashboard = () => {
                   <Calendar className="h-4 w-4 mr-2" />
                   Appointment System
                 </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('pharmacy')}>
+                  <Pill className="h-4 w-4 mr-2" />
+                  Pharmacy
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('lab')}>
+                  <TestTube className="h-4 w-4 mr-2" />
+                  Laboratory
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('billing')}>
+                  <DollarSign className="h-4 w-4 mr-2" />
+                  Billing & Finance
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('beds')}>
+                  <Bed className="h-4 w-4 mr-2" />
+                  Bed Management
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('network')}>
+                  <Building2 className="h-4 w-4 mr-2" />
+                  Multi-Hospital Network
+                </Button>
                 <Button variant="outline" className="w-full justify-start" onClick={generateReport}>
                   <BarChart className="h-4 w-4 mr-2" />
                   Generate Report
