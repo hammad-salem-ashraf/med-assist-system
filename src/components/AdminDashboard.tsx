@@ -156,6 +156,11 @@ const AdminDashboard = () => {
           {activeModule === 'patients' && <PatientManagement />}
           {activeModule === 'doctors' && <DoctorManagement />}
           {activeModule === 'appointments' && <AppointmentSystem />}
+          {activeModule === 'pharmacy' && <PharmacyModule />}
+          {activeModule === 'lab' && <LabModule />}
+          {activeModule === 'billing' && <BillingModule />}
+          {activeModule === 'beds' && <BedManagement />}
+          {activeModule === 'network' && <MultiHospital />}
         </div>
       </div>
     );
