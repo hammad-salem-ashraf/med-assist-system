@@ -10,6 +10,12 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import PatientManagement from './PatientManagement';
 import DoctorManagement from './DoctorManagement';
 import AppointmentSystem from './AppointmentSystem';
+import PharmacyModule from './PharmacyModule';
+import LabModule from './LabModule';
+import BillingModule from './BillingModule';
+import BedManagement from './BedManagement';
+import MultiHospital from './MultiHospital';
+import { Building2, TestTube, FileText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const AdminDashboard = () => {
