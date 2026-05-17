@@ -467,6 +467,18 @@ const AdminDashboard = () => {
                   <Building2 className="h-4 w-4 mr-2" />
                   Multi-Hospital Network
                 </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('epharmacy')}>
+                  <ShoppingCart className="h-4 w-4 mr-2" />
+                  E-Pharmacy
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('symptoms')}>
+                  <Brain className="h-4 w-4 mr-2" />
+                  AI Symptom Checker
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('feedback')}>
+                  <Star className="h-4 w-4 mr-2" />
+                  Patient Feedback
+                </Button>
                 <Button variant="outline" className="w-full justify-start" onClick={generateReport}>
                   <BarChart className="h-4 w-4 mr-2" />
                   Generate Report
