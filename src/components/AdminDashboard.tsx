@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart, Users, Calendar, DollarSign, Activity, TrendingUp, Bed, Pill, UserCheck, AlertTriangle } from 'lucide-react';
+import { BarChart, Users, Calendar, DollarSign, Activity, TrendingUp, Bed, Pill, UserCheck, AlertTriangle, ShoppingCart, Brain, Star } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -15,12 +15,15 @@ import LabModule from './LabModule';
 import BillingModule from './BillingModule';
 import BedManagement from './BedManagement';
 import MultiHospital from './MultiHospital';
+import EPharmacy from './EPharmacy';
+import SymptomChecker from './SymptomChecker';
+import FeedbackModule from './FeedbackModule';
 import { Building2, TestTube, FileText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const AdminDashboard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('today');
-  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments' | 'pharmacy' | 'lab' | 'billing' | 'beds' | 'network'>('dashboard');
+  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments' | 'pharmacy' | 'lab' | 'billing' | 'beds' | 'network' | 'epharmacy' | 'symptoms' | 'feedback'>('dashboard');
   const { toast } = useToast();
 
   // Mock data for dashboard
@@ -161,6 +164,9 @@ const AdminDashboard = () => {
           {activeModule === 'billing' && <BillingModule />}
           {activeModule === 'beds' && <BedManagement />}
           {activeModule === 'network' && <MultiHospital />}
+          {activeModule === 'epharmacy' && <EPharmacy />}
+          {activeModule === 'symptoms' && <SymptomChecker />}
+          {activeModule === 'feedback' && <FeedbackModule />}
         </div>
       </div>
     );
@@ -460,6 +466,18 @@ const AdminDashboard = () => {
                 <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('network')}>
                   <Building2 className="h-4 w-4 mr-2" />
                   Multi-Hospital Network
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('epharmacy')}>
+                  <ShoppingCart className="h-4 w-4 mr-2" />
+                  E-Pharmacy
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('symptoms')}>
+                  <Brain className="h-4 w-4 mr-2" />
+                  AI Symptom Checker
+                </Button>
+                <Button variant="outline" className="w-full justify-start" onClick={() => setActiveModule('feedback')}>
+                  <Star className="h-4 w-4 mr-2" />
+                  Patient Feedback
                 </Button>
                 <Button variant="outline" className="w-full justify-start" onClick={generateReport}>
                   <BarChart className="h-4 w-4 mr-2" />

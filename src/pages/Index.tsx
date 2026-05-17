@@ -5,6 +5,7 @@ import PatientDashboard from '@/components/PatientDashboard';
 import DoctorDashboard from '@/components/DoctorDashboard';
 import AdminDashboard from '@/components/AdminDashboard';
 import GenericDashboard from '@/components/GenericDashboard';
+import Chatbot from '@/components/Chatbot';
 import heroImage from '@/assets/hospital-hero.jpg';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -77,6 +78,7 @@ const Index = () => {
       <div>
         <HospitalHeader currentUser={currentUser} onRoleChange={handleRoleSelect} onLogout={handleLogout} />
         {renderDashboard()}
+        <Chatbot />
       </div>
     );
   }
@@ -221,6 +223,7 @@ const Index = () => {
           </div>
         </div>
       </section>
+      <Chatbot />
     </div>
   );
 };

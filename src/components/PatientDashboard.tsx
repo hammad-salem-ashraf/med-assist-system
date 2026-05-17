@@ -1,10 +1,28 @@
-import { Calendar, FileText, CreditCard, Pill, Clock, Phone, MapPin, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Calendar, FileText, CreditCard, Pill, Clock, Phone, MapPin, Mail, ShoppingCart, Brain, Star } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import EPharmacy from './EPharmacy';
+import SymptomChecker from './SymptomChecker';
+import FeedbackModule from './FeedbackModule';
 
 const PatientDashboard = () => {
+  const [view, setView] = useState<'home' | 'epharmacy' | 'symptoms' | 'feedback'>('home');
+
+  if (view !== 'home') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-medical-blue-light to-white">
+        <div className="container mx-auto p-6">
+          <Button variant="outline" onClick={() => setView('home')} className="mb-6">← Back to Dashboard</Button>
+          {view === 'epharmacy' && <EPharmacy />}
+          {view === 'symptoms' && <SymptomChecker />}
+          {view === 'feedback' && <FeedbackModule />}
+        </div>
+      </div>
+    );
+  }
   const upcomingAppointments = [
     {
       id: 1,
@@ -90,6 +108,38 @@ const PatientDashboard = () => {
               <div>
                 <p className="font-semibold">Billing</p>
                 <p className="text-sm text-muted-foreground">View payments</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('epharmacy')}>
+            <CardContent className="flex items-center p-6">
+              <ShoppingCart className="h-8 w-8 text-purple-600 mr-4" />
+              <div>
+                <p className="font-semibold">E-Pharmacy</p>
+                <p className="text-sm text-muted-foreground">Order medicines</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('symptoms')}>
+            <CardContent className="flex items-center p-6">
+              <Brain className="h-8 w-8 text-medical-blue mr-4" />
+              <div>
+                <p className="font-semibold">Symptom Checker</p>
+                <p className="text-sm text-muted-foreground">AI insights</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('feedback')}>
+            <CardContent className="flex items-center p-6">
+              <Star className="h-8 w-8 text-medical-orange mr-4" />
+              <div>
+                <p className="font-semibold">Feedback</p>
+                <p className="text-sm text-muted-foreground">Rate your visit</p>
               </div>
             </CardContent>
           </Card>
