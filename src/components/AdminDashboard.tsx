@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart, Users, Calendar, DollarSign, Activity, TrendingUp, Bed, Pill, UserCheck, AlertTriangle } from 'lucide-react';
+import { BarChart, Users, Calendar, DollarSign, Activity, TrendingUp, Bed, Pill, UserCheck, AlertTriangle, ShoppingCart, Brain, Star } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
