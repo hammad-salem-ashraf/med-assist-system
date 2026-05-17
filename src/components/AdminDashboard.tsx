@@ -20,7 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const AdminDashboard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('today');
-  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments'>('dashboard');
+  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments' | 'pharmacy' | 'lab' | 'billing' | 'beds' | 'network'>('dashboard');
   const { toast } = useToast();
 
   // Mock data for dashboard
