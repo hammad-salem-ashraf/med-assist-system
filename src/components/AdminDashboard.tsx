@@ -164,6 +164,9 @@ const AdminDashboard = () => {
           {activeModule === 'billing' && <BillingModule />}
           {activeModule === 'beds' && <BedManagement />}
           {activeModule === 'network' && <MultiHospital />}
+          {activeModule === 'epharmacy' && <EPharmacy />}
+          {activeModule === 'symptoms' && <SymptomChecker />}
+          {activeModule === 'feedback' && <FeedbackModule />}
         </div>
       </div>
     );
