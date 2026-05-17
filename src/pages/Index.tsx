@@ -78,6 +78,7 @@ const Index = () => {
       <div>
         <HospitalHeader currentUser={currentUser} onRoleChange={handleRoleSelect} onLogout={handleLogout} />
         {renderDashboard()}
+        <Chatbot />
       </div>
     );
   }
