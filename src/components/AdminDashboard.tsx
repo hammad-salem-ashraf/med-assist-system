@@ -15,12 +15,15 @@ import LabModule from './LabModule';
 import BillingModule from './BillingModule';
 import BedManagement from './BedManagement';
 import MultiHospital from './MultiHospital';
+import EPharmacy from './EPharmacy';
+import SymptomChecker from './SymptomChecker';
+import FeedbackModule from './FeedbackModule';
 import { Building2, TestTube, FileText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const AdminDashboard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('today');
-  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments' | 'pharmacy' | 'lab' | 'billing' | 'beds' | 'network'>('dashboard');
+  const [activeModule, setActiveModule] = useState<'dashboard' | 'patients' | 'doctors' | 'appointments' | 'pharmacy' | 'lab' | 'billing' | 'beds' | 'network' | 'epharmacy' | 'symptoms' | 'feedback'>('dashboard');
   const { toast } = useToast();
 
   // Mock data for dashboard
