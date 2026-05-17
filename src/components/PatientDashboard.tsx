@@ -113,6 +113,7 @@ const PatientDashboard = () => {
           </Card>
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
           <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('epharmacy')}>
             <CardContent className="flex items-center p-6">
               <ShoppingCart className="h-8 w-8 text-purple-600 mr-4" />
