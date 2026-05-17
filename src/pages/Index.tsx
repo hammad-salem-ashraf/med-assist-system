@@ -223,6 +223,7 @@ const Index = () => {
           </div>
         </div>
       </section>
+      <Chatbot />
     </div>
   );
 };
