@@ -113,6 +113,37 @@ const PatientDashboard = () => {
           </Card>
         </div>
 
+          <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('epharmacy')}>
+            <CardContent className="flex items-center p-6">
+              <ShoppingCart className="h-8 w-8 text-purple-600 mr-4" />
+              <div>
+                <p className="font-semibold">E-Pharmacy</p>
+                <p className="text-sm text-muted-foreground">Order medicines</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('symptoms')}>
+            <CardContent className="flex items-center p-6">
+              <Brain className="h-8 w-8 text-medical-blue mr-4" />
+              <div>
+                <p className="font-semibold">Symptom Checker</p>
+                <p className="text-sm text-muted-foreground">AI insights</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-md transition-shadow cursor-pointer" onClick={() => setView('feedback')}>
+            <CardContent className="flex items-center p-6">
+              <Star className="h-8 w-8 text-medical-orange mr-4" />
+              <div>
+                <p className="font-semibold">Feedback</p>
+                <p className="text-sm text-muted-foreground">Rate your visit</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Upcoming Appointments */}
           <Card className="lg:col-span-2">
